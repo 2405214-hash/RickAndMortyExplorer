@@ -1,0 +1,45 @@
+
+body {
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #d9f3ee,
+        #dce8ff,
+        #eadfff
+    );
+
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+h1 {
+    text-align: center;
+    color: #263b50;
+    margin-bottom: 30px;
+}
+
+#character-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+#character-container div {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+#character-container img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+#character-container h2 {
+    margin-bottom: 10px;
+}
