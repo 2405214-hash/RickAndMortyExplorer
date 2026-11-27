@@ -1,22 +1,35 @@
+// Reusable Toast Notification Function
+function showToast(message, type = "success") {
+    const toastContainer = document.getElementById("toast-container");
 
-// Our API project starts here!
+    const toast = document.createElement("div");
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+
+    toastContainer.appendChild(toast);
+
+    setTimeout(() => {
+        toast.classList.add("hide");
+
+        toast.addEventListener("animationend", () => {
+            toast.remove();
+        }, { once: true });
+
+    }, 3000);
+}
 
 
-
+// Fetch Characters
 async function getCharacters() {
-
-    const container = document.getElementById(
-        "character-container"
-    );
-
+    const container = document.getElementById("character-container");
     const loading = document.getElementById("loading");
 
     container.innerHTML = "";
-    loading.style.display = "block";
+
+    loading.classList.remove("hidden");
     loading.textContent = "Loading characters...";
 
     try {
-
         const response = await fetch(
             "https://rickandmortyapi.com/api/character"
         );
@@ -27,10 +40,7 @@ async function getCharacters() {
 
         const data = await response.json();
 
-        const characters = data.results;
-
-        characters.forEach(character => {
-
+        data.results.forEach(character => {
             const card = document.createElement("div");
 
             card.innerHTML = `
@@ -41,19 +51,26 @@ async function getCharacters() {
             `;
 
             container.appendChild(card);
-
         });
 
-        loading.style.display = "none";
+        loading.classList.add("hidden");
+
+        showToast("Characters loaded successfully!", "success");
 
     } catch (error) {
+        loading.textContent = "Unable to load characters.";
+        loading.classList.remove("hidden");
 
-        loading.textContent = "Something went wrong! Please try again.";
+        showToast("Failed to load characters. Please try again.", "error");
 
         console.error("Error:", error);
-
     }
 }
 
+// Initial API Call
 getCharacters();
 
+// Refresh Button Interaction
+document.getElementById("refresh-btn").addEventListener("click", () => {
+    getCharacters();
+});

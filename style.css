@@ -43,3 +43,130 @@ h1 {
 #character-container h2 {
     margin-bottom: 10px;
 }
+
+
+/* Loading Transition */
+
+#loading {
+    text-align: center;
+    font-size: 18px;
+    color: #263b50;
+    opacity: 1;
+    transition: opacity 0.4s ease;
+}
+
+#loading.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Toast Container */
+
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+/* Toast Notification */
+
+.toast {
+    padding: 15px 22px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+
+    animation: slideIn 0.4s ease forwards;
+}
+
+.toast.success {
+    background: #2eae75;
+}
+
+.toast.error {
+    background: #e45b65;
+}
+
+/* Toast Exit Animation */
+
+.toast.hide {
+    animation: slideOut 0.4s ease forwards;
+}
+
+/* Keyframes */
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+}
+
+/* Character Card Hover Effect */
+
+#character-container > div {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#character-container > div:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
+}
+
+/* Character Image Zoom */
+
+#character-container img {
+    transition: transform 0.35s ease;
+}
+
+#character-container > div:hover img {
+    transform: scale(1.04);
+}
+
+/* Refresh Button */
+
+#refresh-btn {
+    display: block;
+    margin: 12px auto 24px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #263b50;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: transform 0.2s ease,
+                background 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+#refresh-btn:hover {
+    transform: translateY(-2px);
+    background: #345c78;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+#refresh-btn:active {
+    transform: scale(0.97);
+}
